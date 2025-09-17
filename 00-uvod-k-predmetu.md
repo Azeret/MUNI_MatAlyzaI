@@ -15,6 +15,8 @@ fontsize: 11pt
 - Konzultační hodiny: kdykoli, když mám otevřené dveře (budova 8, úplně nahoře a vpravo), případně po domluvě e‑mailem.
 - Naše cvičení: čtvrtky 8:00 v posluchárně F1.
 - Všechny materiály: https://www.math.muni.cz/~hasil/Data/CZ/TeachMU.htm
+ - GitHub (zdrojové kódy a notebooky): [github.com/Azeret/MUNI_MatAlyzaI](https://github.com/Azeret/MUNI_MatAlyzaI.git)
+ - V IS jsou nahrána i PDF; zdrojové `.ipynb` a `.md` jsou dostupné na GitHubu.
 
 Pozn.: V průběhu semestru budu sdílet soubory také ve formátu PDF. Pokud ale budete chtít, dostanete i zdrojové `.md` (Markdown) a `.ipynb` (Jupyter/Notebook) verze — můžete si je upravit/rozšířit dle sebe. Tyto „extra“ možnosti jsou zcela dobrovolné.
 
