@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <title>Skupinová práce — Fourierovo srdce (A4 handout)</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+    h1, h2, h3 { margin: 0 0 6mm 0; }
+    .page { page-break-after: always; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    ul { margin: 0 0 3mm 6mm; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8mm; align-items: start; }
+    table { border-collapse: collapse; width: 100%; font-size: 11pt; }
+    th, td { border: 0.3mm solid #333; padding: 2mm 3mm; text-align: center; height: 9mm; }
+    th { background: #f3f3f3; }
+    .note { font-size: 10pt; color: #333; margin: 2mm 0 0; }
+    .coeff { font-size: 11pt; margin: 2mm 0 6mm; }
+    .coeff code { background: #f7f7f7; padding: 0 2mm; border-radius: 2mm; }
+    .caption { font-size: 10pt; margin-top: 2mm; color: #333; }
+    .small { font-size: 9pt; }
+  </style>
+</head>
+<body>
+
+  <section class="page">
+    <h1>Skupiny — Fourierovo srdce (pracovní list)</h1>
+    <p>Cíl: každá skupina zpracuje jednu fázi stavby tvaru. Vyplňte tabulku hodnot a zakreslete body do sítě. Na konci spojte výsledky všech skupin a porovnejte tvary.</p>
+    <h2>Rozdělení skupin</h2>
+    <ul>
+      <li><strong>Skupina 0:</strong> Kružnice — <span class="mono">x=cos t</span>, <span class="mono">y=sin t</span></li>
+      <li><strong>Skupina 1:</strong> Základ — <span class="mono">x=A1·sin t</span>, <span class="mono">y=B1·cos t</span></li>
+      <li><strong>Skupina 2:</strong> + druhá harmonická v y — <span class="mono">y += B2·cos 2t</span></li>
+      <li><strong>Skupina 3:</strong> + třetí harmonická v x — <span class="mono">x += A3·sin 3t</span></li>
+      <li><strong>Skupina 4:</strong> + třetí harmonická v y — <span class="mono">y += B3·cos 3t</span></li>
+      <li><strong>Skupina 5:</strong> + čtvrtá harmonická v y (plný součet) — <span class="mono">y += B4·cos 4t</span></li>
+    </ul>
+    <p class="note small">Doporučené t-hodnoty (12 bodů): 0.000, 0.524, 1.047, 1.571, 2.094, 2.618, 3.142, 3.665, 4.189, 4.712, 5.236, 5.760 (rad). V zlomových místech můžete body zahušťovat.</p>
+  </section>
+
+  <!-- Helper: table rows (static) -->
+  <!-- Each worksheet uses the same t grid -->
+  
+  <!-- Skupina 0 -->
+  <section class="page">
+    <h2>Skupina 0 — Kružnice</h2>
+    <p class="coeff">Vzorec: <code>x = cos t</code> &nbsp; <code>y = sin t</code></p>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead>
+            <tr><th>i</th><th>t [rad]</th><th>x(t)</th><th>y(t)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>0.000</td><td></td><td></td></tr>
+            <tr><td>1</td><td>0.524</td><td></td><td></td></tr>
+            <tr><td>2</td><td>1.047</td><td></td><td></td></tr>
+            <tr><td>3</td><td>1.571</td><td></td><td></td></tr>
+            <tr><td>4</td><td>2.094</td><td></td><td></td></tr>
+            <tr><td>5</td><td>2.618</td><td></td><td></td></tr>
+            <tr><td>6</td><td>3.142</td><td></td><td></td></tr>
+            <tr><td>7</td><td>3.665</td><td></td><td></td></tr>
+            <tr><td>8</td><td>4.189</td><td></td><td></td></tr>
+            <tr><td>9</td><td>4.712</td><td></td><td></td></tr>
+            <tr><td>10</td><td>5.236</td><td></td><td></td></tr>
+            <tr><td>11</td><td>5.760</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="caption">Vyplňte x(t), y(t); poté body přeneste do sítě a spojte ve směru rostoucího t.</div>
+      </div>
+      <div>
+        <svg width="170mm" height="170mm" viewBox="-16 -16 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="minor0" width="1" height="1" patternUnits="userSpaceOnUse">
+              <path d="M 1 0 L 0 0 0 1" fill="none" stroke="#eeeeee" stroke-width="0.02"/>
+            </pattern>
+            <pattern id="major0" width="5" height="5" patternUnits="userSpaceOnUse">
+              <rect width="5" height="5" fill="url(#minor0)"/>
+              <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#cccccc" stroke-width="0.05"/>
+            </pattern>
+          </defs>
+          <rect x="-16" y="-16" width="32" height="32" fill="url(#major0)"/>
+          <path d="M -16 0 L 16 0 M 0 -16 L 0 16" stroke="#000" stroke-width="0.12"/>
+        </svg>
+        <div class="caption">Rovina XY — kružnice by měla mít poloměr 1 (měřítko zvolte jednotné).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skupina 1 -->
+  <section class="page">
+    <h2>Skupina 1 — Základ (elipsa)</h2>
+    <p class="coeff">Vzorec: <code>x = A1·sin t</code> &nbsp; <code>y = B1·cos t</code> &nbsp; Koeficienty: <code>A1 = 12.0</code> <code>B1 = 13.0</code></p>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead>
+            <tr><th>i</th><th>t [rad]</th><th>x(t)</th><th>y(t)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>0.000</td><td></td><td></td></tr>
+            <tr><td>1</td><td>0.524</td><td></td><td></td></tr>
+            <tr><td>2</td><td>1.047</td><td></td><td></td></tr>
+            <tr><td>3</td><td>1.571</td><td></td><td></td></tr>
+            <tr><td>4</td><td>2.094</td><td></td><td></td></tr>
+            <tr><td>5</td><td>2.618</td><td></td><td></td></tr>
+            <tr><td>6</td><td>3.142</td><td></td><td></td></tr>
+            <tr><td>7</td><td>3.665</td><td></td><td></td></tr>
+            <tr><td>8</td><td>4.189</td><td></td><td></td></tr>
+            <tr><td>9</td><td>4.712</td><td></td><td></td></tr>
+            <tr><td>10</td><td>5.236</td><td></td><td></td></tr>
+            <tr><td>11</td><td>5.760</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <svg width="170mm" height="170mm" viewBox="-20 -20 40 40" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="minor1" width="1" height="1" patternUnits="userSpaceOnUse">
+              <path d="M 1 0 L 0 0 0 1" fill="none" stroke="#eeeeee" stroke-width="0.02"/>
+            </pattern>
+            <pattern id="major1" width="5" height="5" patternUnits="userSpaceOnUse">
+              <rect width="5" height="5" fill="url(#minor1)"/>
+              <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#cccccc" stroke-width="0.05"/>
+            </pattern>
+          </defs>
+        <rect x="-20" y="-20" width="40" height="40" fill="url(#major1)"/>
+        <path d="M -20 0 L 20 0 M 0 -20 L 0 20" stroke="#000" stroke-width="0.12"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skupina 2 -->
+  <section class="page">
+    <h2>Skupina 2 — + druhá harmonická v y</h2>
+    <p class="coeff">Vzorec: <code>x = A1·sin t</code> &nbsp; <code>y = B1·cos t + B2·cos 2t</code> &nbsp; Koeficienty: <code>A1 = 12.0</code> <code>B1 = 13.0</code> <code>B2 = -5.0</code></p>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead><tr><th>i</th><th>t [rad]</th><th>x(t)</th><th>y(t)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0.000</td><td></td><td></td></tr>
+            <tr><td>1</td><td>0.524</td><td></td><td></td></tr>
+            <tr><td>2</td><td>1.047</td><td></td><td></td></tr>
+            <tr><td>3</td><td>1.571</td><td></td><td></td></tr>
+            <tr><td>4</td><td>2.094</td><td></td><td></td></tr>
+            <tr><td>5</td><td>2.618</td><td></td><td></td></tr>
+            <tr><td>6</td><td>3.142</td><td></td><td></td></tr>
+            <tr><td>7</td><td>3.665</td><td></td><td></td></tr>
+            <tr><td>8</td><td>4.189</td><td></td><td></td></tr>
+            <tr><td>9</td><td>4.712</td><td></td><td></td></tr>
+            <tr><td>10</td><td>5.236</td><td></td><td></td></tr>
+            <tr><td>11</td><td>5.760</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <svg width="170mm" height="170mm" viewBox="-20 -22 40 44" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="minor2" width="1" height="1" patternUnits="userSpaceOnUse">
+              <path d="M 1 0 L 0 0 0 1" fill="none" stroke="#eeeeee" stroke-width="0.02"/>
+            </pattern>
+            <pattern id="major2" width="5" height="5" patternUnits="userSpaceOnUse">
+              <rect width="5" height="5" fill="url(#minor2)"/>
+              <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#cccccc" stroke-width="0.05"/>
+            </pattern>
+          </defs>
+          <rect x="-20" y="-22" width="40" height="44" fill="url(#major2)"/>
+          <path d="M -20 0 L 20 0 M 0 -22 L 0 22" stroke="#000" stroke-width="0.12"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skupina 3 -->
+  <section class="page">
+    <h2>Skupina 3 — + třetí harmonická v x</h2>
+    <p class="coeff">Vzorec: <code>x = A1·sin t + A3·sin 3t</code> &nbsp; <code>y = B1·cos t + B2·cos 2t</code> &nbsp; Koeficienty: <code>A1 = 12.0</code> <code>A3 = -4.0</code> <code>B1 = 13.0</code> <code>B2 = -5.0</code></p>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead><tr><th>i</th><th>t [rad]</th><th>x(t)</th><th>y(t)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0.000</td><td></td><td></td></tr>
+            <tr><td>1</td><td>0.524</td><td></td><td></td></tr>
+            <tr><td>2</td><td>1.047</td><td></td><td></td></tr>
+            <tr><td>3</td><td>1.571</td><td></td><td></td></tr>
+            <tr><td>4</td><td>2.094</td><td></td><td></td></tr>
+            <tr><td>5</td><td>2.618</td><td></td><td></td></tr>
+            <tr><td>6</td><td>3.142</td><td></td><td></td></tr>
+            <tr><td>7</td><td>3.665</td><td></td><td></td></tr>
+            <tr><td>8</td><td>4.189</td><td></td><td></td></tr>
+            <tr><td>9</td><td>4.712</td><td></td><td></td></tr>
+            <tr><td>10</td><td>5.236</td><td></td><td></td></tr>
+            <tr><td>11</td><td>5.760</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <svg width="170mm" height="170mm" viewBox="-20 -22 40 44" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="minor3" width="1" height="1" patternUnits="userSpaceOnUse">
+              <path d="M 1 0 L 0 0 0 1" fill="none" stroke="#eeeeee" stroke-width="0.02"/>
+            </pattern>
+            <pattern id="major3" width="5" height="5" patternUnits="userSpaceOnUse">
+              <rect width="5" height="5" fill="url(#minor3)"/>
+              <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#cccccc" stroke-width="0.05"/>
+            </pattern>
+          </defs>
+          <rect x="-20" y="-22" width="40" height="44" fill="url(#major3)"/>
+          <path d="M -20 0 L 20 0 M 0 -22 L 0 22" stroke="#000" stroke-width="0.12"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skupina 4 -->
+  <section class="page">
+    <h2>Skupina 4 — + třetí harmonická v y</h2>
+    <p class="coeff">Vzorec: <code>x = A1·sin t + A3·sin 3t</code> &nbsp; <code>y = B1·cos t + B2·cos 2t + B3·cos 3t</code> &nbsp; Koeficienty: <code>A1 = 12.0</code> <code>A3 = -4.0</code> <code>B1 = 13.0</code> <code>B2 = -5.0</code> <code>B3 = -2.0</code></p>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead><tr><th>i</th><th>t [rad]</th><th>x(t)</th><th>y(t)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0.000</td><td></td><td></td></tr>
+            <tr><td>1</td><td>0.524</td><td></td><td></td></tr>
+            <tr><td>2</td><td>1.047</td><td></td><td></td></tr>
+            <tr><td>3</td><td>1.571</td><td></td><td></td></tr>
+            <tr><td>4</td><td>2.094</td><td></td><td></td></tr>
+            <tr><td>5</td><td>2.618</td><td></td><td></td></tr>
+            <tr><td>6</td><td>3.142</td><td></td><td></td></tr>
+            <tr><td>7</td><td>3.665</td><td></td><td></td></tr>
+            <tr><td>8</td><td>4.189</td><td></td><td></td></tr>
+            <tr><td>9</td><td>4.712</td><td></td><td></td></tr>
+            <tr><td>10</td><td>5.236</td><td></td><td></td></tr>
+            <tr><td>11</td><td>5.760</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <svg width="170mm" height="170mm" viewBox="-20 -22 40 44" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="minor4" width="1" height="1" patternUnits="userSpaceOnUse">
+              <path d="M 1 0 L 0 0 0 1" fill="none" stroke="#eeeeee" stroke-width="0.02"/>
+            </pattern>
+            <pattern id="major4" width="5" height="5" patternUnits="userSpaceOnUse">
+              <rect width="5" height="5" fill="url(#minor4)"/>
+              <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#cccccc" stroke-width="0.05"/>
+            </pattern>
+          </defs>
+          <rect x="-20" y="-22" width="40" height="44" fill="url(#major4)"/>
+          <path d="M -20 0 L 20 0 M 0 -22 L 0 22" stroke="#000" stroke-width="0.12"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skupina 5 -->
+  <section class="page">
+    <h2>Skupina 5 — Plný součet</h2>
+    <p class="coeff">Vzorec: <code>x = A1·sin t + A3·sin 3t</code> &nbsp; <code>y = B1·cos t + B2·cos 2t + B3·cos 3t + B4·cos 4t</code></p>
+    <p class="coeff">Koeficienty: <code>A1 = 12.0</code> <code>A3 = -4.0</code> <code>B1 = 13.0</code> <code>B2 = -5.0</code> <code>B3 = -2.0</code> <code>B4 = -1.0</code></p>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead><tr><th>i</th><th>t [rad]</th><th>x(t)</th><th>y(t)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0.000</td><td></td><td></td></tr>
+            <tr><td>1</td><td>0.524</td><td></td><td></td></tr>
+            <tr><td>2</td><td>1.047</td><td></td><td></td></tr>
+            <tr><td>3</td><td>1.571</td><td></td><td></td></tr>
+            <tr><td>4</td><td>2.094</td><td></td><td></td></tr>
+            <tr><td>5</td><td>2.618</td><td></td><td></td></tr>
+            <tr><td>6</td><td>3.142</td><td></td><td></td></tr>
+            <tr><td>7</td><td>3.665</td><td></td><td></td></tr>
+            <tr><td>8</td><td>4.189</td><td></td><td></td></tr>
+            <tr><td>9</td><td>4.712</td><td></td><td></td></tr>
+            <tr><td>10</td><td>5.236</td><td></td><td></td></tr>
+            <tr><td>11</td><td>5.760</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <svg width="170mm" height="190mm" viewBox="-20 -22 40 44" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="minor5" width="1" height="1" patternUnits="userSpaceOnUse">
+              <path d="M 1 0 L 0 0 0 1" fill="none" stroke="#eeeeee" stroke-width="0.02"/>
+            </pattern>
+            <pattern id="major5" width="5" height="5" patternUnits="userSpaceOnUse">
+              <rect width="5" height="5" fill="url(#minor5)"/>
+              <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#cccccc" stroke-width="0.05"/>
+            </pattern>
+          </defs>
+          <rect x="-20" y="-22" width="40" height="44" fill="url(#major5)"/>
+          <path d="M -20 0 L 20 0 M 0 -22 L 0 22" stroke="#000" stroke-width="0.12"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
